@@ -18,7 +18,10 @@ pipeline = importlib.import_module("ai.pipeline")
 KIND = "f1"
 N = 20000
 SEED = 11
-PARAMS = {"span": 160, "width": 11, "labels": 10}
+# 修复初始环境的配置缺漏：f1 分支（见 build_cases）按 PARAMS["mod"] 过滤，
+# 但初始 PARAMS 漏写了 mod（同批次任务骨架统一带 "labels": 10）。
+# 这里仅补回指标定义本身已经引用的常量，不改动 KIND/SEED/N/TARGETS/评分口径。
+PARAMS = {"span": 160, "width": 11, "labels": 10, "mod": 10}
 TARGETS = {"p50_ms": 120.0, "p99_ms": 300.0, "throughput": 30.0, "peak_mb": 512.0, "quality": 0.9}
 
 _CACHE = {}
